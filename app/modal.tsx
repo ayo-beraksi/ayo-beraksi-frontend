@@ -8,7 +8,7 @@ export default function ModalScreen() {
   return (
     <ThemedView style={styles.container}>
       <ThemedText type="title">This is a modal</ThemedText>
-      <Link href={"/"}>
+      <Link href={"/(tabs)"}>
         <Text className="mt-2 text-blue-400">Go to homescreen</Text>
       </Link>
     </ThemedView>
