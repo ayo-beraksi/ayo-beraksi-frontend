@@ -11,7 +11,7 @@ const BorderedButton = ({ title, onPress, disabled }: BorderedButtonProps) => {
     <TouchableOpacity
       onPress={onPress}
       disabled={disabled}
-      className="w-[400px] border border-primary-green mx-auto rounded-2xl"
+      className="w-[340px] border border-primary-green mx-auto rounded-2xl"
     >
       <Text className="text-green-dark text-center py-[18px]">{title}</Text>
     </TouchableOpacity>

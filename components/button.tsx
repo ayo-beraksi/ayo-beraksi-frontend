@@ -21,7 +21,7 @@ const GradientButton: React.FC<GradientButtonProps> = ({
       onPress={onPress}
       disabled={disabled}
       activeOpacity={0.8}
-      className={`w-[400px] mx-auto rounded-2xl overflow-hidden ${
+      className={`w-[340px] mx-auto rounded-2xl overflow-hidden ${
         disabled ? "opacity-60" : ""
       } ${className || ""}`}
       {...rest}

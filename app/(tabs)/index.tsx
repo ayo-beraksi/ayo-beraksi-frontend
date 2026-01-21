@@ -11,7 +11,7 @@ import {
 const FOOTER_VERTICAL_GAP_PX = 16;
 const BUTTON_VERTICAL_PADDING_PX = 18;
 
-export default function HomeScreen() {
+export default function Onboarding() {
   const {
     handleNext,
     content,
@@ -19,6 +19,7 @@ export default function HomeScreen() {
     handleActiveIndex,
     handleAuthNavigate,
     isLastIndex,
+    handleSkip,
   } = useNextOnboarding();
 
   const { bottom: bottomSafeInset } = useSafeAreaInsets();
@@ -30,7 +31,8 @@ export default function HomeScreen() {
       <View className="flex-1">
         <View className="absolute right-5 top-0 z-10">
           <Text
-            className={`text-primary-green font-medium ${activeIndex === 2 ? "hidden" : ""}`}
+            className={`text-primary-green font-medium ${isLastIndex ? "hidden" : ""}`}
+            onPress={handleSkip}
           >
             Skip
           </Text>

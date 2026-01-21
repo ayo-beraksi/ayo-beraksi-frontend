@@ -14,6 +14,10 @@ const useNextOnboarding = () => {
     setActiveIndex(id);
   };
 
+  const handleSkip = () => {
+    router.navigate("(auth)" as never);
+  };
+
   const handleAuthNavigate = () => {
     router.navigate("(auth)" as never);
   };
@@ -28,6 +32,7 @@ const useNextOnboarding = () => {
     handleActiveIndex,
     handleAuthNavigate,
     isLastIndex,
+    handleSkip,
   };
 };
 
