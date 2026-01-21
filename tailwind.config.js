@@ -6,6 +6,14 @@ module.exports = {
     "./App.{js,jsx,ts,tsx}",
   ],
   presets: [require("nativewind/preset")],
-  theme: { extend: {} },
+  theme: {
+    extend: {
+      colors: {
+        "primary-green": "#00BF63",
+        secondary: "#8D8D8D",
+        "green-dark": "#048949",
+      },
+    },
+  },
   plugins: [],
 };
