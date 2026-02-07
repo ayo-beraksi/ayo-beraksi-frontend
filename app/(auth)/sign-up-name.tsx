@@ -1,5 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import React, { useMemo, useState } from "react";
 import {
     KeyboardAvoidingView,
     Platform,
@@ -14,6 +15,13 @@ import GradientButton from "@/components/button";
 
 const SignUpNamePage = () => {
   const router = useRouter();
+  const params = useLocalSearchParams<{ email?: string }>();
+
+  const email = useMemo(() => {
+    return typeof params.email === "string" ? params.email : "";
+  }, [params.email]);
+
+  const [name, setName] = useState("");
 
   return (
     <SafeAreaView className="flex-1 bg-white">
@@ -54,6 +62,8 @@ const SignUpNamePage = () => {
             <View className="rounded-2xl border border-gray-300 px-4 py-3">
               <TextInput
                 placeholder="Contoh: John Doe"
+                value={name}
+                onChangeText={setName}
                 className="text-sm text-black"
                 placeholderTextColor="#9CA3AF"
               />
@@ -64,7 +74,12 @@ const SignUpNamePage = () => {
           <View>
             <GradientButton
               title="Lanjut"
-              onPress={() => router.push("/(auth)/sign-up-password" as never)}
+              onPress={() =>
+                router.push({
+                  pathname: "/(auth)/sign-up-password",
+                  params: { email, name: name.trim() },
+                })
+              }
             />
           </View>
         </View>

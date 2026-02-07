@@ -1,5 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import React, { useMemo, useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
@@ -11,9 +12,39 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import GradientButton from "@/components/button";
+import { ApiError } from "@/services/api";
+import { useAuth } from "@/state/auth";
 
 const SignInPage = () => {
   const router = useRouter();
+  const { signIn } = useAuth();
+  const params = useLocalSearchParams<{ email?: string }>();
+
+  const initialEmail = useMemo(() => {
+    return typeof params.email === "string" ? params.email : "";
+  }, [params.email]);
+
+  const [email, setEmail] = useState(initialEmail);
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async () => {
+    setError(null);
+    setIsSubmitting(true);
+    try {
+      await signIn(email.trim(), password);
+      router.replace("/(tabs)/homescreen" as never);
+    } catch (e) {
+      if (e instanceof ApiError) {
+        setError(e.message);
+      } else {
+        setError("Gagal masuk. Coba lagi.");
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-white">
@@ -55,6 +86,8 @@ const SignInPage = () => {
                 placeholder="contoh@email.com"
                 keyboardType="email-address"
                 autoCapitalize="none"
+                value={email}
+                onChangeText={setEmail}
                 className="text-sm text-black"
                 placeholderTextColor="#9CA3AF"
               />
@@ -67,10 +100,20 @@ const SignInPage = () => {
               <TextInput
                 placeholder="Masukkan password"
                 secureTextEntry
+                value={password}
+                onChangeText={setPassword}
                 className="text-sm text-black"
                 placeholderTextColor="#9CA3AF"
               />
             </View>
+
+            {error ? (
+              <View className="mt-3 rounded-2xl bg-red-50 px-4 py-3">
+                <Text className="text-xs font-medium text-red-700">
+                  {error}
+                </Text>
+              </View>
+            ) : null}
 
             <View className="mt-3 flex-row justify-end">
               <Text className="text-xs text-secondary">
@@ -89,8 +132,11 @@ const SignInPage = () => {
           <View>
             <GradientButton
               title="Masuk"
-              onPress={() => router.push("/(tabs)/homescreen" as never)}
+              onPress={handleSubmit}
             />
+            <Text className="mt-2 text-center text-[10px] text-[#9CA3AF]">
+              {isSubmitting ? "Memproses..." : ""}
+            </Text>
           </View>
         </View>
       </KeyboardAvoidingView>

@@ -9,7 +9,7 @@ const AuthScreen = () => {
   const router = useRouter();
 
   const handleClick = () => {
-    router.push("/\(auth\)/sign-up" as never);
+    router.push("/(auth)/sign-up" as never);
   };
 
   return (
@@ -27,7 +27,7 @@ const AuthScreen = () => {
           </Text>
           <View className="gap-5 px-6">
             <GradientButton title="Daftar dengan email" onPress={handleClick} />
-            <BorderedButton title="Masuk dengan google" />
+            <BorderedButton title="Masuk dengan google" onPress={() => router.push('/(bluetooth)' as never)} />
             <Text className="mx-auto text-secondary">
               Sudah punya akun?{" "}
               <Text className="text-primary-green" onPress={() => router.push('/(auth)/sign-in' as never)}>Masuk</Text>

@@ -16,6 +16,39 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npx expo start
    ```
 
+## Backend API Base URL
+
+Frontend memakai environment variable `EXPO_PUBLIC_API_BASE_URL` sebagai base URL.
+
+- Default (kalau tidak diset): `http://localhost:3000`
+- Kalau pakai Android emulator: biasanya backend di host bisa diakses via `http://10.0.2.2:3000`
+- Kalau pakai device fisik: gunakan IP LAN komputer yang menjalankan backend, contoh `http://192.168.1.10:3000`
+
+Contoh menjalankan Expo dengan base URL:
+
+- PowerShell: `setx EXPO_PUBLIC_API_BASE_URL "http://10.0.2.2:3000"`
+- Atau set di environment ketika start sesuai setup kamu.
+
+  ```
+
+  ```
+
+## API configuration (MOGI Backend)
+
+This app calls the backend in `mogi_backend_firebase`.
+
+- Set `EXPO_PUBLIC_API_BASE_URL` to your backend URL.
+  - Web: `http://localhost:3000`
+  - Android emulator: `http://10.0.2.2:3000`
+  - Real device: `http://<LAN-IP-PC-ANDA>:3000`
+
+PowerShell example:
+
+```powershell
+$env:EXPO_PUBLIC_API_BASE_URL = "http://10.0.2.2:3000"
+npx expo start
+```
+
 In the output, you'll find options to open the app in a
 
 - [development build](https://docs.expo.dev/develop/development-builds/introduction/)

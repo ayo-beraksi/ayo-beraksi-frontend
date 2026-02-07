@@ -8,7 +8,7 @@ import BottomNav from "@/components/ui/bottom-nav";
 
 const SettingsPresetScreen: React.FC = () => {
   const router = useRouter();
-  const { deviceId } = useLocalSearchParams<{ deviceId?: string }>();
+  useLocalSearchParams<{ deviceId?: string }>();
 
   return (
     <SafeAreaView className="flex-1 bg-white">
@@ -22,9 +22,7 @@ const SettingsPresetScreen: React.FC = () => {
             >
               <Ionicons name="chevron-back" size={18} color="#111827" />
             </Pressable>
-            <Text className="text-sm font-semibold text-black">
-              Pengaturan
-            </Text>
+            <Text className="text-sm font-semibold text-black">Pengaturan</Text>
           </View>
         </View>
 

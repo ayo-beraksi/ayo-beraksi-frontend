@@ -1,7 +1,7 @@
+import { useRouter } from "expo-router";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
-import { useRouter } from "expo-router";
 
 export type BottomNavTab = "home" | "analysis" | "history" | "settings";
 
