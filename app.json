@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "ayo-beraksi",
+    "name": "Japri",
     "slug": "ayo-beraksi",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -11,8 +11,8 @@
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSBluetoothAlwaysUsageDescription": "Ayo Beraksi memerlukan Bluetooth untuk terhubung dan berkomunikasi dengan perangkat di sekitar.",
-        "NSBluetoothPeripheralUsageDescription": "Ayo Beraksi menggunakan Bluetooth untuk membaca data dari perangkat di sekitar."
+        "NSBluetoothAlwaysUsageDescription": "Japri memerlukan Bluetooth untuk terhubung dan berkomunikasi dengan perangkat di sekitar.",
+        "NSBluetoothPeripheralUsageDescription": "Japri menggunakan Bluetooth untuk membaca data dari perangkat di sekitar."
       }
     },
     "android": {
@@ -22,6 +22,7 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "softwareKeyboardLayoutMode": "resize",
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "permissions": [

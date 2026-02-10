@@ -170,7 +170,7 @@ export default function WifiSetupScreen() {
     <SafeAreaView className="flex-1 bg-white">
       <KeyboardAvoidingView
         className="flex-1"
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
         <View className="flex-1 px-6 pt-4 pb-6">
           {/* Header */}
@@ -311,14 +311,18 @@ export default function WifiSetupScreen() {
           transparent
           onRequestClose={() => setShowPasswordModal(false)}
         >
-          <Pressable
-            className="flex-1 bg-black/50 justify-end"
-            onPress={() => setShowPasswordModal(false)}
+          <KeyboardAvoidingView
+            style={{ flex: 1 }}
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
           >
             <Pressable
-              className="bg-white rounded-t-3xl p-6"
-              onPress={(e) => e.stopPropagation()}
+              className="flex-1 bg-black/50 justify-end"
+              onPress={() => setShowPasswordModal(false)}
             >
+              <Pressable
+                className="bg-white rounded-t-3xl p-6"
+                onPress={(e) => e.stopPropagation()}
+              >
               <View className="w-12 h-1 bg-gray-300 rounded-full mx-auto mb-6" />
 
               <Text className="text-lg font-semibold text-center text-gray-800 mb-2">
@@ -417,8 +421,9 @@ export default function WifiSetupScreen() {
               </View>
 
               <View className="h-6" />
+              </Pressable>
             </Pressable>
-          </Pressable>
+          </KeyboardAvoidingView>
         </Modal>
       </KeyboardAvoidingView>
     </SafeAreaView>

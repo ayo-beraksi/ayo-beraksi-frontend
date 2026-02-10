@@ -483,7 +483,7 @@ export default function DeviceRegisterScreen() {
     <SafeAreaView className="flex-1 bg-white">
       <KeyboardAvoidingView
         className="flex-1"
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
         <View className="flex-1 px-6 pt-4 pb-6">
           {/* Header */}
@@ -505,7 +505,7 @@ export default function DeviceRegisterScreen() {
 
           <ScrollView
             className="flex-1"
-            contentContainerStyle={{ paddingBottom: 32 }}
+            contentContainerStyle={{ paddingBottom: 120 }}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
           >

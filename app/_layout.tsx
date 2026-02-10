@@ -1,9 +1,9 @@
 import "./global.css";
 
 import {
-    DarkTheme,
-    DefaultTheme,
-    ThemeProvider,
+  DarkTheme,
+  DefaultTheme,
+  ThemeProvider,
 } from "@react-navigation/native";
 import { Stack, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -13,7 +13,7 @@ import "react-native-reanimated";
 
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { AuthProvider, useAuth } from "@/state/auth";
-import { BluetoothProvider } from "@/state/bluetooth";
+import { BluetoothProvider, useBluetooth } from "@/state/bluetooth";
 
 export const unstable_settings = {
   anchor: "(tabs)",
@@ -21,11 +21,18 @@ export const unstable_settings = {
 
 function AuthGate({ children }: { children: React.ReactNode }) {
   const { session, isLoading } = useAuth();
+  const { resetBluetooth } = useBluetooth();
   const segments = useSegments();
   const router = useRouter();
 
   useEffect(() => {
     if (isLoading) return;
+
+    // If user is logged out, ensure Bluetooth state is fully reset
+    // to avoid stale "connected" UI and "device is not connected" errors.
+    if (!session) {
+      void resetBluetooth();
+    }
 
     const inAuthGroup = segments[0] === "(auth)";
     const inBluetoothGroup = segments[0] === "(bluetooth)";
@@ -43,7 +50,7 @@ function AuthGate({ children }: { children: React.ReactNode }) {
     if (session && inAuthGroup) {
       router.replace("/(tabs)/homescreen" as never);
     }
-  }, [segments, session, isLoading, router]);
+  }, [segments, session, isLoading, router, resetBluetooth]);
 
   return <>{children}</>;
 }
@@ -58,13 +65,11 @@ export default function RootLayout() {
           value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
         >
           <AuthGate>
-            <Stack>
-              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-              <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-              <Stack.Screen
-                name="(bluetooth)"
-                options={{ headerShown: false }}
-              />
+            <Stack screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="(tabs)" />
+              <Stack.Screen name="(auth)" />
+              <Stack.Screen name="(bluetooth)" />
+              <Stack.Screen name="modal" options={{ presentation: "modal" }} />
             </Stack>
           </AuthGate>
           <StatusBar style="auto" />

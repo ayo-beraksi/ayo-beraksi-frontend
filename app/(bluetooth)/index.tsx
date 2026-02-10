@@ -2,12 +2,12 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React, { useCallback, useEffect, useState } from "react";
 import {
-    ActivityIndicator,
-    FlatList,
-    Pressable,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  FlatList,
+  Pressable,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -202,6 +202,7 @@ export default function BluetoothScreen() {
               title={isScanning ? "Stop Scan" : "Scan Perangkat"}
               onPress={isScanning ? stopScan : startScan}
               disabled={!isBluetoothEnabled}
+              className="w-full mx-0"
             />
           </View>
           <View className="flex-1">
@@ -209,6 +210,7 @@ export default function BluetoothScreen() {
               title="Refresh Paired"
               onPress={getPairedDevices}
               disabled={!isBluetoothEnabled}
+              className="w-full mx-0"
             />
           </View>
         </View>

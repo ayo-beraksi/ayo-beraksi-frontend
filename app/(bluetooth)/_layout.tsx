@@ -6,6 +6,7 @@ export default function BluetoothLayout() {
       <Stack.Screen name="index" />
       <Stack.Screen name="wifi-setup" />
       <Stack.Screen name="device-register" />
+      <Stack.Screen name="forget-reset" />
     </Stack>
   );
 }

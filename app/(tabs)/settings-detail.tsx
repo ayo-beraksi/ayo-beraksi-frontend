@@ -2,8 +2,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React from "react";
 import {
-  ActivityIndicator,
-  Alert,
   Modal,
   Pressable,
   ScrollView,
@@ -14,7 +12,6 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import BottomNav from "@/components/ui/bottom-nav";
-import * as deviceService from "@/services/device";
 
 const SettingsDetailScreen: React.FC = () => {
   const router = useRouter();
@@ -25,42 +22,29 @@ const SettingsDetailScreen: React.FC = () => {
   // ─── Delete device state ──────────────────────────────────
   const [showDeleteModal, setShowDeleteModal] = React.useState(false);
   const [deletePin, setDeletePin] = React.useState("");
-  const [deleteLoading, setDeleteLoading] = React.useState(false);
   const [deleteError, setDeleteError] = React.useState<string | null>(null);
 
-  const handleDeleteDevice = async () => {
+  /**
+   * Validate PIN then navigate to BT scan + forget-reset page.
+   * The actual BT connect → FORGET_DEVICE → unpair → API forget → signOut
+   * all happens on that dedicated page.
+   */
+  const handleDeleteDevice = () => {
     if (!deviceId) return;
     if (!deletePin.trim()) {
       setDeleteError("Masukkan PIN perangkat");
       return;
     }
 
-    setDeleteLoading(true);
-    setDeleteError(null);
+    setShowDeleteModal(false);
 
-    try {
-      await deviceService.forgetDevice({
-        deviceCode: deviceId,
-        pin: deletePin.trim(),
-      });
+    // Navigate to the forget-reset Bluetooth page with params
+    router.push({
+      pathname: "/(bluetooth)/forget-reset",
+      params: { deviceId, pin: deletePin.trim() },
+    } as never);
 
-      setShowDeleteModal(false);
-      setDeletePin("");
-
-      // Navigate back to settings list (root)
-      Alert.alert("Berhasil", "Perangkat berhasil dihapus.", [
-        {
-          text: "OK",
-          onPress: () => router.replace("/(tabs)/settings" as never),
-        },
-      ]);
-    } catch (e: any) {
-      const msg =
-        (e?.data as any)?.error ?? e?.message ?? "Gagal menghapus perangkat";
-      setDeleteError(msg);
-    } finally {
-      setDeleteLoading(false);
-    }
+    setDeletePin("");
   };
 
   return (
@@ -229,10 +213,10 @@ const SettingsDetailScreen: React.FC = () => {
         visible={showDeleteModal}
         transparent
         animationType="fade"
-        onRequestClose={() => !deleteLoading && setShowDeleteModal(false)}
+        onRequestClose={() => setShowDeleteModal(false)}
       >
         <Pressable
-          onPress={() => !deleteLoading && setShowDeleteModal(false)}
+          onPress={() => setShowDeleteModal(false)}
           className="flex-1 items-center justify-center bg-black/50 px-6"
         >
           <Pressable
@@ -252,8 +236,8 @@ const SettingsDetailScreen: React.FC = () => {
             <Text className="mb-4 text-center text-xs text-[#6B7280]">
               Perangkat{" "}
               <Text className="font-semibold text-black">{deviceId}</Text> akan
-              dilepas dari akun Anda. Perangkat dapat didaftarkan ulang oleh
-              pengguna lain.
+              dilepas dari akun Anda dan direset ke pengaturan awal (WiFi, API
+              key akan dihapus dari ESP32).
             </Text>
 
             {/* PIN input */}
@@ -271,7 +255,6 @@ const SettingsDetailScreen: React.FC = () => {
               keyboardType="number-pad"
               secureTextEntry
               maxLength={6}
-              editable={!deleteLoading}
               className="mb-3 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 text-xs text-black"
             />
 
@@ -289,7 +272,6 @@ const SettingsDetailScreen: React.FC = () => {
             <View className="flex-row gap-3">
               <Pressable
                 onPress={() => setShowDeleteModal(false)}
-                disabled={deleteLoading}
                 className="flex-1 items-center rounded-2xl bg-[#F3F4F6] py-3"
               >
                 <Text className="text-xs font-semibold text-[#374151]">
@@ -298,19 +280,12 @@ const SettingsDetailScreen: React.FC = () => {
               </Pressable>
               <Pressable
                 onPress={handleDeleteDevice}
-                disabled={deleteLoading}
                 className="flex-1 flex-row items-center justify-center rounded-2xl bg-[#DC2626] py-3"
               >
-                {deleteLoading ? (
-                  <ActivityIndicator size="small" color="#fff" />
-                ) : (
-                  <>
-                    <Ionicons name="trash" size={14} color="#fff" />
-                    <Text className="ml-1 text-xs font-semibold text-white">
-                      Hapus
-                    </Text>
-                  </>
-                )}
+                <Ionicons name="trash" size={14} color="#fff" />
+                <Text className="ml-1 text-xs font-semibold text-white">
+                  Lanjut
+                </Text>
               </Pressable>
             </View>
           </Pressable>
